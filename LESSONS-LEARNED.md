@@ -11,7 +11,7 @@ These observations come from early PocketOps project experience, particularly th
 | Shell expansion corrupted a journal entry. | Use literal file-writing mechanisms and explicit corrections. |
 | Journal timestamps were estimated instead of measured. | Generate timestamps from the actual clock and label reconstructed times. |
 | Long review sessions consumed limited agent usage. | Budget reviews, focus re-reviews on blockers and avoid redundant qualification. |
-| Independent pitches converged on state observation but targeted different users. | Choose product direction using actual needs, not feature count. |
+| Separately prepared pitches, from shared repository context, converged on state observation but targeted different users. | Choose product direction using actual needs, not feature count. |
 
 ## Mobile lessons
 

@@ -19,6 +19,6 @@ PocketOps is a living methodology for individual engineering leads coordinating 
 
 ## Status
 
-Working draft, architecture revision 1.0 (2026-12-06). The initial draft received independent review; this revision addresses its findings but has not been independently validated as a reproducible methodology. It is not a framework, benchmark, safety certification or substitute for required human expertise. Established engineering practices underpin the workflow; its distinctive combination is not a claim of invention or proven superiority.
+Working draft, architecture revision 1.0 (2026-12-06). The architectural revision received focused independent review and was accepted as a working draft with nonblocking recommendations. Subsequent targeted documentation corrections are recorded in [review disposition](REVIEW-DISPOSITION.md). The methodology has not been independently validated as reproducible. It is not a framework, benchmark, safety certification or substitute for required human expertise. Established engineering practices underpin the workflow; its distinctive combination is not a claim of invention or proven superiority.
 
 Documentation and templates are licensed under [CC BY-SA 4.0](LICENSE).
