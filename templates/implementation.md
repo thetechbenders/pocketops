@@ -17,3 +17,5 @@ Inspect, implement, test, remediate in-scope defects and document actual results
 
 ## Delivery and stop
 Return exact candidate revision, changes, test results, limitations, and draft PR or report link where authorized. Verify external delivery. Stop after the assigned acceptance checks or a genuine unresolved blocker. Do not initiate the next phase.
+
+Record mission ID, agent/model/version (if known), risk tier, budget units and timebox, exhaustion behavior, and authorized routine phases. Use scoped finding IDs and the canonical evidence classes in [Governance](../GOVERNANCE.md).

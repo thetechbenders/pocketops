@@ -1,47 +1,56 @@
 # Architecture
 
-PocketOps separates the control surface from the execution environment. A mobile device need not compile software, retain a full checkout, or keep a network connection open throughout a build.
+Separate the control surface from execution. A phone need not compile software, maintain a full checkout or remain connected throughout a build.
 
 ```mermaid
 flowchart TD
-    H[Human product owner] --> P[Planning and coordination]
-    H --> M[Mobile SSH client]
-    M --> T[Persistent terminal sessions]
-    P --> I[Implementation assignment]
-    P --> R[Independent review assignment]
+    H[Human owner] --> C[Coordinator]
+    H --> M[Mobile or desktop client]
+    M --> T[Persistent remote sessions]
+    C --> I[Implementation mission]
+    C --> R[Independent review mission]
     T --> I
     T --> R
-    I --> G[Git candidate]
+    I --> G[Exact Git candidate]
     G --> R
-    G --> C[Build and test evidence]
-    R --> E[Review findings]
-    C --> H
+    I --> E[Primary evidence]
+    R --> E
+    G --> E
+    E --> C
     E --> H
+    C --> H
+    H --> A[Revision-bound approval]
+    A --> P[Authorized promotion]
+    G --> P
 ```
 
-## Reference setup
+## Coordination models
+
+Federated (reference): the coordinator tracks missions and reconciles evidence while the human can inspect primary artifacts directly. Centralized: a persistent coordinator handles routing and presentation; preserve an independent evidence store and owner access. Coordinator-optional: the human or tooling performs coordination directly. All retain the same authority and evidence obligations.
+
+## Dan's reference implementation
 
 | Layer | Example | Responsibility |
 | --- | --- | --- |
-| Control surface | iPhone with Blink Shell and ChatGPT | Objectives, inspection, approvals |
-| Transport | SSH | Authenticated remote access |
-| Session persistence | tmux | Reattach to ongoing development sessions |
-| Execution | Dedicated Linux host | Worktrees, agents, local toolchains |
-| Implementation | Codex or another coding agent | Scoped changes and verification |
-| Independent review | Claude or another reviewer | Evidence-based critique |
-| Source of truth | Git and GitHub | Exact revisions, PRs, release provenance |
-| Evidence store | Project-scoped document storage | Reports and durable handoffs |
+| Owner | Dan | Product and engineering decisions |
+| Coordinator | Sara, a ChatGPT-based project management role | Mission preparation, evidence reconciliation and continuity |
+| Client | iPhone with Blink Shell and ChatGPT | Inspection, instructions, approvals |
+| Transport and persistence | SSH and tmux | Reattach to running work |
+| Execution | Linux development host | Agent workspaces and toolchains |
+| Implementation | Codex | Scoped changes and verification |
+| Review | Claude | Independent report-only critique |
+| Evidence | Git, GitHub, project-scoped document storage | Exact revisions and durable reports |
 
-The tools are examples, not requirements. A laptop, tablet or desktop can use the same process.
+These are interchangeable examples, not required products. No private memory system, host configuration or account is required. See [Quickstart](QUICKSTART.md).
 
-## Workspace boundaries
+## Workspace and security boundaries
 
-Use separate worktrees for routine parallel assignments. Worktrees share Git objects and references, so they are not a security boundary or a guarantee of blinded review. Use isolated clones or containers with restricted access when stronger separation is required. Keep reviewers away from writable production checkouts and devices.
+Use distinct mission IDs, branches and session names; reattach rather than duplicating work. Worktrees share objects and refs and are not a security boundary. For stronger separation use restricted clones, containers or separate OS users, scoped credentials and network/device restrictions. Reviewers should not have writable production checkouts or promotion credentials where practical. Coordinate shared host resources and overlapping changes.
 
-Use a distinct session and task identifier for each assignment. Reattach after a mobile disconnection rather than starting duplicate work. Keep credentials out of prompts, transcripts and repository artifacts. Use least-privilege repository and host access.
+The owner classifies each project's confidentiality, data sensitivity, operational impact and obligations; choose controls accordingly. Baseline: authenticated access, device lock, no credentials in prompts or logs, scoped access where available, backups, and a documented revocation/recovery path. For higher-risk work use per-device keys, hardware-backed credentials where supported, short-lived credentials, protected branches, restricted agent identities, and isolation appropriate to the threat. Prompt rules supplement rather than replace technical enforcement. Record gaps and do not claim protections are enforced when they are not.
 
-## Evidence flow
+A stolen or compromised phone can expose host and repository access. Revoke its keys/tokens, terminate affected sessions as appropriate, assess exposure and rotate compromised credentials. Do not resume consequential work until integrity is established. Losing connectivity does not expand agent authority.
 
-The implementation agent records the exact candidate revision and verification results. The reviewer receives that revision and returns a report; neither a green terminal nor a confident summary substitutes for the actual evidence. The coordinator compares findings against the current candidate and prepares the next authorized task.
+## Mobile review
 
-The mobile device is a control surface, not a privileged execution boundary. Losing access to it must not authorize an agent to expand scope.
+Present concise summaries with direct links to full diffs, reports and tests. If the owner cannot inspect or understand the relevant evidence on the current device, defer approval or switch devices. No screen-size rule substitutes for comprehension. Use a project-approved notification or check-in channel; persistent sessions are not a guarantee that work completed successfully.

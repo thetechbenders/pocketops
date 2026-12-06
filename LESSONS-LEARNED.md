@@ -22,3 +22,7 @@ Mobile-first does not mean mobile-only. Use a larger screen or direct hardware a
 ## Open questions
 
 How much independent review reduces defect escape rates, how the workflow compares with conventional development in cost and elapsed time, and how well it generalizes across teams remain unmeasured. Track agent usage, human intervention, accepted changes and escaped defects in future case studies rather than claiming productivity multipliers without a baseline.
+
+## Prospective measurement
+
+At mission close record approximate active owner time, device category, interventions, reconnects, agent usage and elapsed time when available. Unknown is acceptable. Track escaped defects and deferred findings. The owner and coordinator can be bottlenecks; parallel missions compete for host resources. Team and regulated settings need additional governance. These observations are not a measured productivity comparison.

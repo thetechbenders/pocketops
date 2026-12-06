@@ -1,46 +1,31 @@
 # Case study: Klipipe
 
-## The question
-
-Can a human-directed, multi-agent engineering workflow turn a small Unix CLI idea into a useful, independently reviewed beta while the human operates primarily from a mobile terminal?
-
-Klipipe sends G-code to Klipper through Moonraker. The initial objective was shell pipelines and a terminal console, not a fleet management platform.
+Klipipe is a Unix CLI for Klipper through Moonraker, initially aimed at shell pipelines and interactive console use rather than fleet management. The December 2026 experiment explored a human-directed mobile workflow.
 
 ## Development record
 
-The following summarizes reported development and independent-review evidence from the December 2026 experiment. Internal iteration versions preceded the first official release.
-
-| Iteration | Automated suite size | Development and review outcome |
+| Iteration | Suite size | Reported outcome |
 | --- | ---: | --- |
-| Internal 0.1.0 | 26 | Mock-qualified prototype; independent review identified four release-gating concerns. |
-| Internal 0.2.0 | 47 | Pinned Moonraker/Klipper software-MCU qualification; original blockers independently resolved. |
-| Internal 0.3.0 | 60 | Improved responsiveness; independent review discovered a high-volume output-loss regression. |
-| Internal 0.4.0 | 66 | Revised bounded buffering; independent review accepted the milestone. |
-| Official 0.1.0 beta | 66 | Seven hosted jobs, 462 passing test executions across Linux and macOS; GitHub prerelease published. |
+| Internal 0.1.0 | 26 | Mock-qualified prototype; four review blockers |
+| Internal 0.2.0 | 47 | Pinned upstream software-MCU qualification; original blockers independently verified as resolved |
+| Internal 0.3.0 | 60 | Responsive output path; independent review found burst loss |
+| Internal 0.4.0 | 66 | Revised bounded buffering; milestone accepted |
+| Official 0.1.0 beta | 66 | 66 tests on each of seven hosted Linux/macOS jobs; GitHub prerelease published in private repository |
 
-Test execution counts are not counts of distinct tests. ARM userspace emulation and a software MCU are not physical hardware qualification. Native ARM and full physical acceptance were not established by these campaigns.
+See [sanitized evidence record](klipipe-evidence.md) for revision anchors, verification boundaries and source descriptions. The underlying repository and reports are private; outsiders cannot independently fetch the originals. The public record is a curated summary, not a complete reproducibility package.
 
-## A useful failure
+## Useful failure and creative direction
 
-Internal 0.3.0 separated output from the WebSocket event loop, resolving stalled-reader responsiveness. The new queue policy, however, could discard records during a burst even with a fast consumer.
+A bounded-output implementation improved responsiveness but lost records even with a fast sink. The independent reviewer withheld acceptance. The nonzero CLI exit reported failure despite a completed RPC; it was not a silent successful exit. The implementer chose byte-budgeted buffering and coalescing rather than the reviewer's proposed design. Subsequent independent host tests reported 10,000 ordered records against a software-MCU bench and 50,000 against loopback.
 
-Independent testing with actual upstream processes found that a 1,100-line burst delivered only 24 lines in one trial. The completed RPC was accompanied by a nonzero exit status. The reviewer withheld milestone acceptance.
+From shared repository context, agents separately proposed Afterimage (narrow macro-state snapshots) and Witness (general queries and expectations). The owner selected Afterimage because it fit the owner's needs. Neither was in the first beta. Shared context limits claims of independence.
 
-The implementation agent subsequently adopted byte-budgeted buffering and coalescing, rather than the reviewer's suggested end-to-end backpressure design. Independent re-testing delivered 10,000 ordered records against the software-MCU bench and 50,000 against loopback. Remaining output limitations were documented, and the milestone was accepted.
+## Mobile operation
 
-## Product direction
+The owner used iPhone/Blink and tmux for interaction with the remote development environment, coordination in ChatGPT and inspection of console output. The subsequent terminal sprint was explicitly motivated by that workflow. Its candidate introduced compact presentation at 40 columns or fewer; independent PTY verification reported 81 tests on three Python versions and 42 differential cases. At the recorded review, actual Blink verification of that candidate and hosted CI remained outstanding.
 
-Both agents independently proposed machine-state observation after four development cycles.
+Historical device-time share, reconnect count, usage cost and human intervention counts were not systematically recorded. Do not infer them from the case. Prospective records should collect lightweight measurements where practical.
 
-- **Afterimage:** narrowly scoped before/after macro-state snapshots and offline comparison.
-- **Witness:** general state queries, predicates, waits and post-command expectations.
+## Limits
 
-The owner selected Afterimage because macro development and diagnostics matched his needs better than broader automation. Witness was preserved as an alternative. Neither proposal was implemented in the first official beta.
-
-## Why this case matters
-
-The experiment illustrates autonomous implementation with independent evidence, a regression that ordinary tests missed, a reviewer accepting a competing solution, and human selection of product direction. Contemporaneous journals made the sequence observable.
-
-It does not prove that the methodology is faster, cheaper or more reliable than conventional development. The case is a single project, without a controlled comparison, and earlier conclusions were sometimes visible in repository documents.
-
-The release is a software milestone, not a certification of printer safety.
+This is a single uncontrolled project. No productivity or superiority claim is established. Software-MCU integration and ARM emulation are not native ARM or physical qualification. A later owner screenshot showed a ready response and position data on a real-printer console, but does not establish full physical acceptance or a recorded release risk decision. The beta is not a printer safety certification.

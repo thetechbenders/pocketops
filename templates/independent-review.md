@@ -16,3 +16,5 @@ Record executed checks, actual results and unverified claims. Maintain a contemp
 
 ## Delivery
 Return APPROVE, APPROVE WITH RECOMMENDATIONS, REQUEST CHANGES, or BLOCKED, with the exact scope of that disposition. Deliver the report to the authorized destination, verify delivery and stop. No remediation.
+
+Record mission/review-round ID, reviewer/model/version, shared context, budget and exhaustion behavior. Use IDs such as M001-R1-F01; preserve original IDs. Apply the [canonical evidence classes](../GOVERNANCE.md#canonical-evidence-classes).

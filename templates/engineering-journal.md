@@ -18,3 +18,5 @@ Append at meaningful milestones before beginning the next activity. For long wor
 - Limitations, setbacks and next action.
 
 Use literal file-writing mechanisms; avoid unquoted shell interpolation. Do not record a result before observing it. Preserve earlier entries, append explicit corrections, and label retrospective summaries. Do not include secrets, private model reasoning or unnecessary raw transcripts.
+
+Record mission and agent identity/version if known. Corroborate entries with exact commits, CI run IDs or retained output; checkpoint records durably at milestones. A journal alone is self-attested evidence.
