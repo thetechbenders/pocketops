@@ -1,7 +1,7 @@
 # Case study: recoverable coordinator-side transactions
 
 **Date:** 7 December 2026 (US Eastern), 8 December UTC.  
-**Disposition:** PASS for a disposable native-document archive experiment; production adoption not authorized.
+**Disposition:** Original disposable native-document archive experiment PASS; follow-up DEC-M1 acceptance NOT MET. Production adoption not authorized.
 
 ## Problem and relationship to PocketOps
 
@@ -86,5 +86,53 @@ The native archive preserved exact logical UTF-8 text, not a qualified raw Markd
 Raw Markdown archival, same-ID canonical HQ replacement, committed-prefix journal reset, full production trigger coverage, authentic historical compatibility in the portable implementation, and cross-service concurrency remain unqualified on this operator surface. The offline Python reference does not close those gaps. No production records changed in this experiment.
 
 The literal-source invocation also imposes code-transcription and context overhead. Loading a trusted procedure as an installed, versioned executable was not demonstrated. Future work should evaluate source identity, maintenance overhead, provider-specific guards, recovery under additional failure modes and the smallest authorized production pilot. Do not infer a general-purpose autonomous execution capability from this bounded test.
+
+## Follow-up experiment: Deterministic Execution Contract (DEC-M1)
+
+**Date:** 8 December 2026 UTC. **Disposition:** CLOSED / ACCEPTANCE NOT MET.
+
+The follow-up tested a proposed execution contract with independently pinned procedure versions, compact validated inputs, explicit target bindings, guarded effects, recovery and separate evidence verification. The design is experimental and does not amend the accepted PocketOps methodology.
+
+The implementation used a compact literal JavaScript function and a separately pinned trusted gate. The gate compared retrieved exact revision text and reflected function source against independently supplied SHA-256 digests before dispatch. It restricted effects to one synthetic native document. This is a consistency and provenance mechanism, not a sandbox or independent authentication of the executing actor. Seventeen offline checks passed and were rerun by the coordinator.
+
+The designated operator reported two fresh invocations: a guarded intent and effect followed by a deliberate recovery stop, then read-only recovery. The operator reported refusal of stale/substituted source, invalid input and a stale provider revision, with unchanged readbacks. A separate verifier independently observed the exact expected 257-byte document body containing one event. Provider modification history corroborated the reported recovery, but omitted intermediate revisions. Opaque document revision tokens differed across independent reads of matching content; this alone did not establish a later mutation.
+
+### Final acceptance ledger
+
+| Gate | Disposition | Basis |
+| --- | --- | --- |
+| M1-01 Exact pinned execution | BLOCKED | Source pins and offline reflection matched; original submitted invocations unavailable. |
+| M1-02 Negative source controls | BLOCKED | Static checks matched; historical unchanged readbacks retained only as transcribed evidence. |
+| M1-03 Compact validated input | PASS | Exact 117-byte input and eight invalid or mismatched variants independently checked offline. |
+| M1-04 Actual operator provenance | BLOCKED | Real provider effect corroborated; calls not independently bound to the designated conversation. |
+| M1-05 Source handling | BLOCKED | Function sizes measured; historical transfer counts and original submitted call sizes unavailable. |
+| M1-06 Fresh recovery | BLOCKED | Exact single effect observed; intermediate intent, recovery boundary and absence of replay not independently established. |
+| M1-07 Receipt verification | BLOCKED | Receipt copies passed schema validation; original tool telemetry unavailable. |
+| M1-08 Zero routine owner intervention | FAIL | One extra owner request was required to finish already-authorized evidence filing, separate from initial routing. |
+
+One PASS, six BLOCKED, one FAIL. All eight gates were mandatory. Retain offline Q0 evidence and the independently observed provider effect; no new formal actual-operator or disposable-transaction qualification was awarded. The original native-archive experiment's narrower disposition is unchanged.
+
+### Measurement and limitations
+
+| Metric | Original r4 | DEC-M1 |
+| --- | ---: | ---: |
+| Literal function source per call (UTF-8 bytes) | 23,965 | 15,409 |
+| Prescribed/reported invocations | 3 | 2 |
+| Nominal/reported aggregate function bytes | 71,895 | 30,818 |
+
+The function-source comparison is 35.70% smaller per invocation and 57.13% smaller in aggregate. The DEC-M1 functions include the 13,798-byte trusted gate. The two reconstructed complete assemblies total 34,056 bytes. Historical r4 actual submitted source, wrapper overhead and transfer counts were not measured; the procedures have different functional scopes. These figures are not a controlled throughput or efficiency benchmark.
+
+The operator reported zero routine owner interventions during the transaction itself, one initial routing message and one subsequent routine request to complete evidence filing. The coordinator also stopped prematurely during preparation, requiring owner prompting; this is a separate observation, not part of the operator count. Platform approval prompt counts are unknown.
+
+The private evidence bundle contains transcribed receipt objects, reconstructed invocation assemblies, exact pinned sources and an independently verified final provider record. Matching hashes establish retained artifact integrity, not original tool-call provenance. Private records, access links and identifiers are omitted from this public account.
+
+### Lessons and next questions
+
+- Distinguish transaction completion from assignment completion: evidence delivery and its verification are terminal obligations, not optional housekeeping.
+- Establish the available evidence-capture interface before investing in a new implementation. A wrapper-generated receipt, provider-side effect and original platform telemetry are different evidence classes.
+- Measure a prospective comparable baseline, including source transfers, invocation overhead and owner interventions, rather than inferring missing historical data.
+- Preserve failed acceptance gates and independently observed successes separately. A correct final effect does not prove every historical transition.
+
+Future work should investigate evidence capture and continuation integrity in the actual operator environment before another qualification attempt. No production adoption, architecture change or promotion follows from this experiment.
 
 See [Architecture](../ARCHITECTURE.md), [Governance](../GOVERNANCE.md) and [Lessons learned](../LESSONS-LEARNED.md).
