@@ -15,6 +15,7 @@ PocketOps is a living methodology for individual engineering leads coordinating 
 - [Decision register](DECISIONS.md): accepted architecture.
 - [Templates](templates/README.md): reusable engineering records.
 - [Klipipe case study](case-studies/klipipe.md) and [sanitized evidence](case-studies/klipipe-evidence.md).
+- [Recoverable coordinator-side transactions](case-studies/connector-transactions.md): disposable connector execution and durable recovery.
 - [Lessons learned](LESSONS-LEARNED.md) and [contributing](CONTRIBUTING.md).
 
 ## Status
