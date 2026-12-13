@@ -1,4 +1,4 @@
-# Case study: recoverable coordinator-side transactions
+# Case study: coordinator-side transactions and recovery experiments
 
 **Date:** 7 December 2026 (US Eastern), 8 December UTC.  
 **Disposition:** Original disposable native-document archive experiment PASS; follow-up DEC-M1 acceptance NOT MET. Production adoption not authorized.
@@ -11,7 +11,7 @@ A deterministic writer was developed to reduce the coordinator's manual bookkeep
 
 The owner redirected the work toward an accessibility-first MVP: demonstrate a transaction in the actual operator's environment before porting or further optimizing the writer.
 
-## Architecture demonstrated
+## Architecture tested
 
 ```mermaid
 flowchart TD
@@ -33,36 +33,36 @@ flowchart TD
     Q --> H
 ```
 
-The reference environment was ChatGPT with a JavaScript connector-orchestration capability, Mem for the journal and durable intent, and Google Drive/Docs for the native archive. These are examples of replaceable capabilities, not required PocketOps products. No new service, connector, network exposure, remote shell execution or human file transfer was required for the successful experiment.
+The reference environment was ChatGPT with a JavaScript connector-orchestration capability, Mem for the journal and durable intent, and Google Drive/Docs for the native archive. These are examples of replaceable capabilities, not required PocketOps products. The operator reported completing the experiment without a new service, connector, network exposure, remote shell execution or human file transfer.
 
-The coordinator retrieved the procedure and submitted its source literally in the supported execution environment. This was not dynamic evaluation, automatic execution of retrieved documents, or a reusable installed plugin. Each invocation was a fresh execution; durable records, not conversation-local variables, carried transaction state. Connector permissions and approval mechanisms remained applicable.
+The prescribed procedure used literal source submission, not dynamic evaluation, automatic execution of retrieved documents or an installed plugin. The coordinator reported fresh invocations using durable records rather than conversation-local variables; original invocation telemetry was not independently inspected. Connector permissions and approval mechanisms remained applicable.
 
 ## Experiment
 
-A synthetic nine-entry journal was seeded with fixed identities. A tenth event contained multibyte Unicode, a backslash and a newline. The script canonicalized and sealed the journal, matched Python reference SHA-256 vectors, and applied an expected-version update. The ten-entry trigger made archival due. The test deliberately attempted a stale update with the same target body, then required unchanged live version and content.
+In the reported execution, a synthetic nine-entry journal was seeded with fixed identities. A tenth event contained multibyte Unicode, a backslash and a newline. The script canonicalized and sealed the journal, matched Python reference SHA-256 vectors, and applied an expected-version update. The ten-entry trigger made archival due. The test deliberately attempted a stale update with the same target body, then required unchanged live version and content.
 
-The native document was created within a designated disposable folder, uniquely identified, written with a document revision guard, and read back in full. A second record retained the transaction's binding, expected digest, progress and final archive identity. A new invocation independently retrieved these records and verified the archive without writing.
+The native document was created within a designated disposable folder, uniquely identified, written with a document revision guard, and read back in full. A second record retained the transaction's binding, expected digest, progress and final archive identity. The operator reported a new read-only invocation that retrieved these records and verified the archive.
 
 ### Useful failures
 
-| Revision | Observed result | Correction |
+| Revision | Reported result | Correction |
 | --- | --- | --- |
 | r1 | Append blocked; exception reporting yielded no useful message. | Capture structured and string connector errors and last verified state. |
 | r2 | Missing-record response was wrapped in a generic input-error exception. No mutation attempted. | Recognize the specific nested not-found response; do not interpret generic input or permission errors as absence. |
 | r3 | Both records created and exact append verified at journal v2. The stale-update rejection was not recognized by the diagnostic classifier. | Classify the specific rejection before truncating diagnostic messages. |
-| r4 | Resumed the existing transaction, verified stale rejection and unchanged journal, completed archive and fresh verification. | No duplicate append or record recreation. |
+| r4 | Reported resumption, stale rejection and unchanged journal, archive completion and fresh verification. | Reported no duplicate append or record recreation. |
 
 This illustrates why qualification against the actual operator's tool surface matters: the implementation agent's rehearsal did not capture every connector response shape experienced by the coordinator.
 
 ## Acceptance evidence
 
-| Phase | Observed status | Verified state |
+| Phase | Reported status | Reported state (operator receipt) |
 | --- | --- | --- |
 | Append/resume | APPEND_VERIFIED_ARCHIVE_DUE | Journal v2; 10 pending entries; 4,450 UTF-8 bytes; due=true; staleRefused=true |
 | Archive | EXACT_NATIVE_ARCHIVE_VERIFIED | One matching archive; intent v5; journal v2; same bytes and digest |
 | Verify | EXACT_NATIVE_ARCHIVE_VERIFIED | Fresh read-only execution; identical archive identity, versions, bytes and digest |
 
-All three successful r4 phases ran sequentially in separate fresh calls without an intervening owner step. The implementation agent subsequently read the complete journal, sealed intent and native document separately, matched the exact text and digest, confirmed the intent was ARCHIVED and confirmed archive uniqueness within the designated folder. The final report was filed and its revision verified. This was a separate agent cross-check, not an external independent audit.
+The operator reported that all three successful r4 phases ran sequentially in separate fresh calls without an intervening owner step. The implementation agent subsequently read the complete journal, sealed intent and native document separately, matched the exact text and digest, confirmed the intent was ARCHIVED and confirmed archive uniqueness within the designated folder. The final report was filed and its revision verified. This was a separate agent cross-check of the final state, not an external independent audit. Fresh call boundaries, absence of conversation-local state or owner steps, and stale refusal at execution time remain operator-reported, not independently established. The original scoped acceptance was not evaluated against the later DEC-M1 provenance gates.
 
 Sanitized common SHA-256 of the synthetic journal and archived text:
 
@@ -83,7 +83,7 @@ Source evidence consists of the coordinator's three machine receipts, the failed
 
 The native archive preserved exact logical UTF-8 text, not a qualified raw Markdown file transfer. A separate 61-byte Unicode probe round-tripped as native text, but plain-text export reported 69 bytes and the raw uploader rejected its export reference with a local-path error. The available analysis sandbox was not shown to share a usable file path with that uploader.
 
-Raw Markdown archival, same-ID canonical HQ replacement, committed-prefix journal reset, full production trigger coverage, authentic historical compatibility in the portable implementation, and cross-service concurrency remain unqualified on this operator surface. The offline Python reference does not close those gaps. No production records changed in this experiment.
+Raw Markdown archival, same-ID replacement of the canonical project record, committed-prefix journal reset, full production trigger coverage, authentic historical compatibility in the portable implementation, and cross-service concurrency remain unqualified on this operator surface. The offline Python reference does not close those gaps. No production records changed in this experiment.
 
 The literal-source invocation also imposes code-transcription and context overhead. Loading a trusted procedure as an installed, versioned executable was not demonstrated. Future work should evaluate source identity, maintenance overhead, provider-specific guards, recovery under additional failure modes and the smallest authorized production pilot. Do not infer a general-purpose autonomous execution capability from this bounded test.
 
@@ -110,7 +110,7 @@ The designated operator reported two fresh invocations: a guarded intent and eff
 | M1-07 Receipt verification | BLOCKED | Receipt copies passed schema validation; original tool telemetry unavailable. |
 | M1-08 Zero routine owner intervention | FAIL | One extra owner request was required to finish already-authorized evidence filing, separate from initial routing. |
 
-One PASS, six BLOCKED, one FAIL. All eight gates were mandatory. Retain offline Q0 evidence and the independently observed provider effect; no new formal actual-operator or disposable-transaction qualification was awarded. The original native-archive experiment's narrower disposition is unchanged.
+One PASS, six BLOCKED, one FAIL. All eight gates were mandatory. Retain offline host-test evidence and the independently observed provider effect; no new formal actual-operator or disposable-transaction qualification was awarded. The original native-archive experiment's narrower disposition is unchanged.
 
 ### Measurement and limitations
 
@@ -122,7 +122,7 @@ One PASS, six BLOCKED, one FAIL. All eight gates were mandatory. Retain offline 
 
 The function-source comparison is 35.70% smaller per invocation and 57.13% smaller in aggregate. The DEC-M1 functions include the 13,798-byte trusted gate. The two reconstructed complete assemblies total 34,056 bytes. Historical r4 actual submitted source, wrapper overhead and transfer counts were not measured; the procedures have different functional scopes. These figures are not a controlled throughput or efficiency benchmark.
 
-The operator reported zero routine owner interventions during the transaction itself, one initial routing message and one subsequent routine request to complete evidence filing. The coordinator also stopped prematurely during preparation, requiring owner prompting; this is a separate observation, not part of the operator count. Platform approval prompt counts are unknown.
+The operator reported zero routine owner interventions during the transaction itself, one initial routing message and one subsequent routine request to complete evidence filing. The coordinator also reportedly stopped prematurely during preparation; this is a separate research observation, not part of the operator count. Platform approval prompt counts are unknown.
 
 The private evidence bundle contains transcribed receipt objects, reconstructed invocation assemblies, exact pinned sources and an independently verified final provider record. Matching hashes establish retained artifact integrity, not original tool-call provenance. Private records, access links and identifiers are omitted from this public account.
 
