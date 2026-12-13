@@ -4,7 +4,7 @@ Delegate work, not accountability. Mission-level autonomy operates inside owner-
 
 | Activity | Reference policy |
 | --- | --- |
-| Coordinator | Prepare missions, reconcile evidence, track authorized actions; no independent consequential approval |
+| Coordinator | Prepare missions, reconcile evidence, track authorized actions and execute delegated repository operations under the applicable rows below; no independent consequential approval |
 | Implementation and routine local tests | Within authorized mission |
 | Feature commits, pushes, draft PRs, routine CI | Within authorized repository and resource scope |
 | Independent review | Source-read-only, report-only; bounded isolated verification when authorized |

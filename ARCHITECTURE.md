@@ -12,6 +12,7 @@ flowchart TD
     T --> I
     T --> R
     I --> G[Exact Git candidate]
+    C -. Optional direct execution .-> G
     G --> R
     I --> E[Primary evidence]
     R --> E
@@ -26,7 +27,7 @@ flowchart TD
 
 ## Coordination models
 
-Federated (reference): the coordinator tracks missions and reconciles evidence while the human can inspect primary artifacts directly. Centralized: a persistent coordinator handles routing and presentation; preserve an independent evidence store and owner access. Coordinator-optional: the human or tooling performs coordination directly. All retain the same authority and evidence obligations.
+Federated (reference): the coordinator tracks missions, reconciles evidence and may execute delegated repository operations while the human can inspect primary artifacts directly. Centralized: a persistent coordinator handles routing and presentation; preserve an independent evidence store and owner access. Coordinator-optional: the human or tooling performs coordination directly. All retain the same authority and evidence obligations.
 
 ## Dan's reference implementation
 
@@ -47,16 +48,17 @@ These are interchangeable examples, not required products. No private memory sys
 
 The coordinator can also act as a lightweight executor through a connected repository API when the operation does not require a development checkout or local toolchain. This is an additional execution path, not a new authority tier or a replacement for implementation and independent review missions.
 
-In Dan's reference workflow, ChatGPT's GitHub connector is used from ordinary chat to inspect pull requests and diffs, post or update review comments, resolve verified review threads, and carry out small repository changes and PR operations. For example, the owner can request a documentation correction in chat, and the coordinator can read the current file, create a feature branch, commit the bounded edit through the connector, and open a draft PR without dispatching Codex to a remote host. Other suitable operations include issue management, labels, and authorized CI or promotion actions where the connector supports them.
+In Dan's reference workflow (December 2026), ChatGPT's GitHub connector is used from ordinary chat to inspect pull requests and diffs, post or update review comments, resolve verified review threads, and carry out small repository changes and PR operations. For example, the owner can request a documentation correction in chat, and the coordinator can read the current file, create a feature branch, commit the bounded edit through the connector, and open a draft PR without dispatching Codex to a remote host. Other suitable operations include issue management, labels and authorized CI actions where the connector supports them. Promotion is a distinct consequential operation: merges and other promotion actions require separate, revision-bound owner approval and expected-head preconditions where supported. Capabilities listed here are not all demonstrated by this documentation change.
 
-This keeps routine administrative and editorial work on the mobile control surface, reducing remote-session setup, handoff overhead, and consumption of dedicated coding-agent usage allowances. Chat itself still consumes model resources and is subject to its own service limits; this is not a claim of zero token cost or measured savings. Connector availability, permissions, and operation coverage vary by provider and account. A terminal or implementation agent remains preferable for substantial edits, compilation, regression testing, or operations requiring a workspace.
+This keeps routine administrative and editorial work on the mobile control surface, reducing remote-session setup, handoff overhead, and consumption of dedicated coding-agent usage allowances. Chat itself still consumes model resources and is subject to its own service limits; this is not a claim of zero token cost or measured savings. Connector availability, permissions, and operation coverage vary by provider and account. Choose the execution path according to the evidence needed for acceptance, not just the size of the edit. Direct execution fits changes for which inspection and repository readback are sufficient, such as bounded editorial corrections. Route changes requiring compilation, regression tests or workspace-dependent verification to an implementation mission, even if the edit is small.
 
 Apply the same [governance](GOVERNANCE.md) regardless of execution path:
 
 - Confirm the repository, target branch or object, current state, scope, and owner authorization before writing. Tool access is not authority.
 - Use bounded, revision-aware writes and verify the resulting commit, PR, comment, or other object by readback. Where supported, use expected-revision preconditions; if an operation's required safeguards cannot be established, defer it or use another authorized path.
-- Preserve separate owner approval for merges, releases, destructive changes, permission changes and other consequential operations. Never infer approval from a connector credential or successful review.
-- Keep independent reviewers read-only and report-only; the coordinator may publish verified findings or resolve threads only within its own authorized role.
+- Connector writes may appear under the owner's account. Record actual executor provenance in the project record or PR description. Where the coordinator can write as the owner, account comments or reviews alone do not establish owner intent; verify authorization provenance independently as required by governance. Prefer separately scoped identities where available and record unenforced permission gaps.
+- Preserve separate, revision-bound owner approval for merges, releases, destructive changes, permission changes and other consequential operations. Never infer approval from a connector credential or successful review.
+- Keep independent reviewers read-only and report-only; the coordinator may publish verified findings or resolve threads only within its own authorized role. Resolve a thread only after verifying a fix at a named commit or a recorded ledger or owner disposition, and cite that evidence in the resolution reply. Do not resolve an independent reviewer's blocking finding on a candidate the coordinator authored without an owner decision.
 - Record material changes and evidence links in the project record. Treat successful API responses as evidence of the repository operation, not proof that code builds, passes tests or is safe to deploy.
 
 The connector is an interchangeable implementation detail. Equivalent authenticated repository APIs or other authorized interfaces can provide the same path. The owner retains direct access to primary evidence and may inspect or perform the action independently.
