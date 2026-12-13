@@ -33,7 +33,7 @@ Federated (reference): the coordinator tracks missions and reconciles evidence w
 | Layer | Example | Responsibility |
 | --- | --- | --- |
 | Owner | Dan | Product and engineering decisions |
-| Coordinator | Sara, a ChatGPT-based project management role | Mission preparation, evidence reconciliation and continuity |
+| Coordinator | Sara, a ChatGPT-based project management role | Mission preparation, evidence reconciliation, continuity and scoped direct repository operations |
 | Client | iPhone with Blink Shell and ChatGPT | Inspection, instructions, approvals |
 | Transport and persistence | SSH and tmux | Reattach to running work |
 | Execution | Linux development host | Agent workspaces and toolchains |
@@ -42,6 +42,24 @@ Federated (reference): the coordinator tracks missions and reconciles evidence w
 | Evidence | Git, GitHub, project-scoped document storage | Exact revisions and durable reports |
 
 These are interchangeable examples, not required products. No private memory system, host configuration or account is required. See [Quickstart](QUICKSTART.md).
+
+## Coordinator-direct execution (optional)
+
+The coordinator can also act as a lightweight executor through a connected repository API when the operation does not require a development checkout or local toolchain. This is an additional execution path, not a new authority tier or a replacement for implementation and independent review missions.
+
+In Dan's reference workflow, ChatGPT's GitHub connector is used from ordinary chat to inspect pull requests and diffs, post or update review comments, resolve verified review threads, and carry out small repository changes and PR operations. For example, the owner can request a documentation correction in chat, and the coordinator can read the current file, create a feature branch, commit the bounded edit through the connector, and open a draft PR without dispatching Codex to a remote host. Other suitable operations include issue management, labels, and authorized CI or promotion actions where the connector supports them.
+
+This keeps routine administrative and editorial work on the mobile control surface, reducing remote-session setup, handoff overhead, and consumption of dedicated coding-agent usage allowances. Chat itself still consumes model resources and is subject to its own service limits; this is not a claim of zero token cost or measured savings. Connector availability, permissions, and operation coverage vary by provider and account. A terminal or implementation agent remains preferable for substantial edits, compilation, regression testing, or operations requiring a workspace.
+
+Apply the same [governance](GOVERNANCE.md) regardless of execution path:
+
+- Confirm the repository, target branch or object, current state, scope, and owner authorization before writing. Tool access is not authority.
+- Use bounded, revision-aware writes and verify the resulting commit, PR, comment, or other object by readback. Where supported, use expected-revision preconditions; if an operation's required safeguards cannot be established, defer it or use another authorized path.
+- Preserve separate owner approval for merges, releases, destructive changes, permission changes and other consequential operations. Never infer approval from a connector credential or successful review.
+- Keep independent reviewers read-only and report-only; the coordinator may publish verified findings or resolve threads only within its own authorized role.
+- Record material changes and evidence links in the project record. Treat successful API responses as evidence of the repository operation, not proof that code builds, passes tests or is safe to deploy.
+
+The connector is an interchangeable implementation detail. Equivalent authenticated repository APIs or other authorized interfaces can provide the same path. The owner retains direct access to primary evidence and may inspect or perform the action independently.
 
 ## Workspace and security boundaries
 
